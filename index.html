@@ -1,1 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMT LUXE — Premium Fashion</title>
 
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.hero{
+  min-height:100vh;
+  position:relative;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15)),
+    url("https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1800&q=90")
+    center/cover;
+}
+
+.nav{
+  height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:10;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.logo{
+  font-family:Georgia,serif;
+  font-size:28px;
+  letter-spacing:7px;
+}
+
+.nav-links{
+  display:flex;
+  gap:35px;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.nav-actions{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.icon{
+  background:none;
+  border:0;
+  color:#fff;
+  font-size:20px;
+}
+
+.cart-count{
+  background:#fff;
+  color:#000;
+  border-radius:50%;
+  font-size:10px;
+  padding:4px 7px;
+  margin-left:-13px;
+  margin-top:-18px;
+}
+
+.hero-content{
+  position:absolute;
+  left:7%;
+  bottom:10%;
+  max-width:700px;
+}
+
+.small-title{
+  letter-spacing:6px;
+  font-size:11px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:clamp(60px,10vw,130px);
+  line-height:.85;
+  margin-bottom:25px;
+}
+
+.hero p{
+  color:#ddd;
+  max-width:450px;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.btn{
+  background:#fff;
+  color:#000;
+  border:1px solid #fff;
+  padding:16px 28px;
+  letter-spacing:2px;
+  font-size:11px;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:transparent;
+  color:#fff;
+}
+
+.section{
+  padding:100px 6%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title span{
+  font-size:10px;
+  letter-spacing:5px;
+  color:#999;
+}
+
+.section-title h2{
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:50px;
+  margin-top:12px;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.product{
+  background:#151515;
+  overflow:hidden;
+  position:relative;
+}
+
+.product-img{
+  height:440px;
+  overflow:hidden;
+}
+
+.product-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.6s;
+}
+
+.product:hover img{
+  transform:scale(1.07);
+}
+
+.product-info{
+  padding:20px;
+}
+
+.product-info h3{
+  font-family:Georgia,serif;
+  font-size:23px;
+  font-weight:normal;
+  margin-bottom:10px;
+}
+
+.price{
+  color:#aaa;
+  margin-bottom:18px;
+}
+
+.details{
+  background:transparent;
+  color:#fff;
+  border:1px solid #555;
+  padding:11px 18px;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.about{
+  min-height:500px;
+  display:flex;
+  align-items:center;
+  background:#111;
+}
+
+.about-box{
+  max-width:700px;
+}
+
+.about-box span{
+  letter-spacing:5px;
+  font-size:10px;
+  color:#999;
+}
+
+.about-box h2{
+  font-family:Georgia,serif;
+  font-size:60px;
+  font-weight:normal;
+  margin:20px 0;
+}
+
+.about-box p{
+  color:#aaa;
+  line-height:1.9;
+}
+
+.footer{
+  padding:60px 6%;
+  border-top:1px solid #222;
+  text-align:center;
+}
+
+.footer .logo{
+  margin-bottom:20px;
+}
+
+.footer p{
+  color:#666;
+  font-size:12px;
+}
+
+/* SEARCH */
+.search{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.96);
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.search.active{
+  display:flex;
+}
+
+.search-box{
+  width:80%;
+  max-width:700px;
+}
+
+.search-box input{
+  width:100%;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid #777;
+  color:#fff;
+  padding:20px 0;
+  font-size:35px;
+  outline:none;
+}
+
+.close{
+  position:absolute;
+  top:30px;
+  right:35px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:35px;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  z-index:200;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-card{
+  width:100%;
+  max-width:850px;
+  background:#151515;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  animation:pop .4s ease;
+}
+
+@keyframes pop{
+  from{
+    opacity:0;
+    transform:scale(.9);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.modal-image{
+  min-height:500px;
+}
+
+.modal-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.modal-info{
+  padding:50px 35px;
+}
+
+.modal-info small{
+  letter-spacing:4px;
+  color:#999;
+}
+
+.modal-info h2{
+  font-family:Georgia,serif;
+  font-size:45px;
+  font-weight:normal;
+  margin:20px 0;
+}
+
+.modal-info p{
+  color:#aaa;
+  line-height:1.8;
+}
+
+.sizes{
+  display:flex;
+  gap:10px;
+  margin:25px 0;
+}
+
+.size{
+  background:transparent;
+  color:#fff;
+  border:1px solid #555;
+  padding:12px 17px;
+}
+
+.size.selected{
+  background:#fff;
+  color:#000;
+}
+
+.buy{
+  width:100%;
+  padding:17px;
+  border:0;
+  background:#fff;
+  color:#000;
+  letter-spacing:3px;
+}
+
+.modal-close{
+  position:absolute;
+  right:15px;
+  top:10px;
+  background:none;
+  border:0;
+  color:white;
+  font-size:30px;
+  z-index:2;
+}
+
+/* LOGIN */
+.login{
+  position:fixed;
+  inset:0;
+  background:#050505;
+  z-index:300;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.login.active{
+  display:flex;
+}
+
+.login-bg{
+  position:absolute;
+  inset:-20%;
+  background:
+    radial-gradient(circle at 20% 30%,#333 0,transparent 25%),
+    radial-gradient(circle at 80% 70%,#222 0,transparent 30%);
+  animation:moveBg 8s infinite alternate ease-in-out;
+}
+
+@keyframes moveBg{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(5%,-4%) scale(1.15)}
+}
+
+.login-card{
+  width:90%;
+  max-width:420px;
+  padding:45px 35px;
+  background:rgba(20,20,20,.9);
+  border:1px solid #333;
+  position:relative;
+  z-index:2;
+  box-shadow:0 20px 80px #000;
+  animation:loginIn .8s ease;
+}
+
+@keyframes loginIn{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.login-logo{
+  text-align:center;
+  font-family:Georgia,serif;
+  letter-spacing:7px;
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.login-sub{
+  text-align:center;
+  color:#777;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:35px;
+}
+
+.input{
+  width:100%;
+  background:#111;
+  border:1px solid #333;
+  color:white;
+  padding:16px;
+  margin-bottom:15px;
+  outline:none;
+}
+
+.input:focus{
+  border-color:#aaa;
+}
+
+.login-btn{
+  width:100%;
+  padding:16px;
+  background:#fff;
+  border:0;
+  color:#000;
+  letter-spacing:3px;
+  margin-top:10px;
+}
+
+.skip{
+  display:block;
+  text-align:center;
+  color:#777;
+  margin-top:20px;
+  font-size:11px;
+  cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+
+  .nav{
+    height:65px;
+    padding:0 20px;
+  }
+
+  .logo{
+    font-size:20px;
+    letter-spacing:4px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .hero{
+    min-height:100svh;
+  }
+
+  .hero-content{
+    left:25px;
+    right:25px;
+    bottom:8%;
+  }
+
+  .hero h1{
+    font-size:65px;
+  }
+
+  .products{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .product-img{
+    height:270px;
+  }
+
+  .product-info{
+    padding:13px;
+  }
+
+  .product-info h3{
+    font-size:18px;
+  }
+
+  .section{
+    padding:70px 15px;
+  }
+
+  .section-title h2{
+    font-size:38px;
+  }
+
+  .about-box h2{
+    font-size:45px;
+  }
+
+  .modal-card{
+    grid-template-columns:1fr;
+    max-height:90vh;
+    overflow:auto;
+  }
+
+  .modal-image{
+    height:280px;
+    min-height:280px;
+  }
+
+  .modal-info{
+    padding:30px 25px;
+  }
+
+  .modal-info h2{
+    font-size:35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login active" id="login">
+  <div class="login-bg"></div>
+
+  <div class="login-card">
+    <div class="login-logo">PMT</div>
+    <div class="login-sub">LUXE FASHION</div>
+
+    <input class="input" id="email" type="text" placeholder="Email or Phone">
+    <input class="input" id="password" type="password" placeholder="Password">
+
+    <button class="login-btn" onclick="login()">ENTER PMT LUXE</button>
+
+    <span class="skip" onclick="closeLogin()">Continue as Guest</span>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search" id="search">
+  <button class="close" onclick="closeSearch()">×</button>
+  <div class="search-box">
+    <input id="searchInput" placeholder="Search collection..." onkeyup="searchProducts()">
+    <div id="searchResult"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+
+  <nav class="nav">
+    <div class="logo">PMT</div>
+
+    <div class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#collection">COLLECTION</a>
+      <a href="#about">ABOUT</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon" onclick="openSearch()">⌕</button>
+      <button class="icon" onclick="openLogin()">♙</button>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <div class="hero-content" id="home">
+    <div class="small-title">PMT / NEW COLLECTION 2026</div>
+
+    <h1>Quiet<br>Luxury.</h1>
+
+    <p>
+      Timeless silhouettes. Premium details.
+      Designed for those who prefer elegance without the noise.
+    </p>
+
+    <button class="btn" onclick="scrollCollection()">
+      EXPLORE COLLECTION
+    </button>
+  </div>
+
+</section>
+
+<!-- COLLECTION -->
+<section class="section" id="collection">
+
+  <div class="section-title">
+    <span>PMT / CURATED EDIT</span>
+    <h2>The Collection</h2>
+  </div>
+
+  <div class="products">
+
+    <div class="product" data-name="Midnight Elegance">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85">
+      </div>
+
+      <div class="product-info">
+        <h3>Midnight Elegance</h3>
+        <div class="price">₹4,999</div>
+        <button class="details" onclick="openProduct(
+          'Midnight Elegance',
+          '₹4,999',
+          'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85'
+        )">
+          VIEW DETAILS
+        </button>
+      </div>
+    </div>
+
+    <div class="product" data-name="Silk Noir">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85">
+      </div>
+
+      <div class="product-info">
+        <h3>Silk Noir</h3>
+        <div class="price">₹5,499</div>
+        <button class="details" onclick="openProduct(
+          'Silk Noir',
+          '₹5,499',
+          'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85'
+        )">
+          VIEW DETAILS
+        </button>
+      </div>
+    </div>
+
+    <div class="product" data-name="Urban Muse">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85">
+      </div>
+
+      <div class="product-info">
+        <h3>Urban Muse</h3>
+        <div class="price">₹3,999</div>
+        <button class="details" onclick="openProduct(
+          'Urban Muse',
+          '₹3,999',
+          'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85'
+        )">
+          VIEW DETAILS
+        </button>
+      </div>
+    </div>
+
+    <div class="product" data-name="Golden Hour">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=85">
+      </div>
+
+      <div class="product-info">
+        <h3>Golden Hour</h3>
+        <div class="price">₹6,499</div>
+        <button class="details" onclick="openProduct(
+          'Golden Hour',
+          '₹6,499',
+          'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=85'
+        )">
+          VIEW DETAILS
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+  <div class="about-box">
+    <span>THE PMT PHILOSOPHY</span>
+
+    <h2>Less noise.<br>More style.</h2>
+
+    <p>
+      PMT LUXE is built around modern luxury, clean silhouettes
+      and timeless fashion. Every piece is selected to feel
+      sophisticated today and relevant tomorrow.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="logo">PMT</div>
+  <p>© 2026 PMT LUXE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal">
+
+  <div class="modal-card">
+
+    <button class="modal-close" onclick="closeProduct()">×</button>
+
+    <div class="modal-image">
+      <img id="modalImage" src="">
+    </div>
+
+    <div class="modal-info">
+
+      <small>PMT / EXCLUSIVE</small>
+
+      <h2 id="modalName">Product</h2>
+
+      <div class="price" id="modalPrice">₹0</div>
+
+      <p>
+        Premium fashion designed with an elegant silhouette
+        and luxurious finish.
+      </p>
+
+      <div class="sizes">
+        <button class="size" onclick="selectSize(this)">S</button>
+        <button class="size" onclick="selectSize(this)">M</button>
+        <button class="size" onclick="selectSize(this)">L</button>
+        <button class="size" onclick="selectSize(this)">XL</button>
+      </div>
+
+      <button class="buy" onclick="addCart()">ADD TO BAG</button>
+
+    </div>
+  </div>
+</div>
+
+<script>
+
+let cart = 0;
+
+function openLogin(){
+  document.getElementById("login").classList.add("active");
+}
+
+function closeLogin(){
+  document.getElementById("login").classList.remove("active");
+}
+
+function login(){
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if(email === "" || password === ""){
+    alert("Please enter Email and Password.");
+    return;
+  }
+
+  alert("Welcome to PMT LUXE ✦");
+  closeLogin();
+}
+
+function openSearch(){
+
+  document.getElementById("search").classList.add("active");
+
+  setTimeout(function(){
+    document.getElementById("searchInput").focus();
+  },200);
+}
+
+function closeSearch(){
+  document.getElementById("search").classList.remove("active");
+  document.getElementById("searchInput").value="";
+  document.getElementById("searchResult").innerHTML="";
+}
+
+function searchProducts(){
+
+  const value =
+    document.getElementById("searchInput").value.toLowerCase();
+
+  const products =
+    document.querySelectorAll(".product");
+
+  let found = 0;
+
+  products.forEach(function(product){
+
+    const name =
+      product.getAttribute("data-name").toLowerCase();
+
+    if(value !== "" && name.includes(value)){
+      product.style.display="block";
+      found++;
+    }
+  });
+
+  if(value === ""){
+    document.getElementById("searchResult").innerHTML="";
+    return;
+  }
+
+  if(found === 0){
+    document.getElementById("searchResult").innerHTML =
+      '<p style="color:#777;margin-top:25px;">No products found.</p>';
+  }else{
+    document.getElementById("searchResult").innerHTML =
+      '<p style="color:#aaa;margin-top:25px;">'+found+' product found.</p>';
+  }
+}
+
+function scrollCollection(){
+  document.getElementById("collection").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function openProduct(name,price,image){
+
+  document.getElementById("modalName").innerText=name;
+  document.getElementById("modalPrice").innerText=price;
+  document.getElementById("modalImage").src=image;
+
+  document.getElementById("productModal").classList.add("active");
+}
+
+function closeProduct(){
+  document.getElementById("productModal").classList.remove("active");
+}
+
+function selectSize(button){
+
+  document.querySelectorAll(".size").forEach(function(size){
+    size.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+}
+
+function addCart(){
+
+  const selected =
+    document.querySelector(".size.selected");
+
+  if(!selected){
+    alert("Please select a size.");
+    return;
+  }
+
+  cart++;
+
+  document.getElementById("cartCount").innerText=cart;
+
+  alert("Added to your PMT bag ✦");
+
+  closeProduct();
+}
+
+document.getElementById("productModal").addEventListener("click",function(e){
+
+  if(e.target === this){
+    closeProduct();
+  }
+
+});
+
+</script>
+
+</body>
+  </html>
